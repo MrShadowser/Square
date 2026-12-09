@@ -27,7 +27,11 @@ jobs:
         run: |
           ./gradlew :app:fetchBungee || true
           rm -rf native-dsp/bungee/submodules/pffft
-          git clone --depth 1 https://github.com/marton78/pffft.git native-dsp/bungee/submodules/pffft
+                    git clone --depth 1 https://github.com/marton78/pffft.git /tmp/pffft_repo
+          mkdir -p native-dsp/bungee/submodules/pffft
+          find /tmp/pffft_repo -type f \( -name "*.c" -o -name "*.h" \) -exec cp {} native-dsp/bungee/submodules/pffft/ \;
+          ls -la native-dsp/bungee/submodules/pffft/
+
 
       - name: Build
         run: ./gradlew :app:assembleDev -x fetchBungee -Psquare.allAbis=true --stacktrace
