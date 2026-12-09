@@ -334,6 +334,10 @@ class SquareApplication : Application(), ImageLoaderFactory {
         )
     }
 
+    internal val connectWebApi: SpotifyApi by lazy {
+        ApiFactory.create(tokens = webApi.tokens, baseClient = sharedHttpClient)
+    }
+
     /** Checks the project's own releases; there is no store to do it. */
     val updater: dev.lelonio.square.update.Updater by lazy {
         dev.lelonio.square.update.Updater(this)
@@ -368,6 +372,7 @@ class SquareApplication : Application(), ImageLoaderFactory {
     val youtubeBackend: dev.lelonio.square.backend.youtube.YouTubeBackend by lazy {
         // Songs already found for the videos in lists; see SongCounterparts.
         dev.lelonio.square.backend.youtube.SongCounterparts.init(filesDir)
+        dev.lelonio.square.download.YouTubeDownloads.init(filesDir)
         dev.lelonio.square.backend.youtube.YouTubeBackend(youtubeAccount)
     }
 

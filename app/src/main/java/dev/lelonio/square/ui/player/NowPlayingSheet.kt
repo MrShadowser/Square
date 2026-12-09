@@ -1,7 +1,6 @@
 package dev.lelonio.square.ui.player
 
 import dev.lelonio.square.ui.glass.LocalGlassFrozen
-import dev.lelonio.square.ui.glass.LocalGlassHeldWhileMoving
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -158,7 +157,6 @@ fun NowPlayingSheet(
                     LocalGlassEnabled provides settled,
                     LocalPlayerSettled provides settled,
                     LocalGlassFrozen provides glassHeld,
-                    LocalGlassHeldWhileMoving provides travelling,
                 ) {
                     expandedContent()
                 }
